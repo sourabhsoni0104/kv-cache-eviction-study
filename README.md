@@ -47,6 +47,9 @@ All numbers are FP32 on an Apple GPU. Full tables are in [`results/REPORT.md`](r
 *Cells show perplexity / passkey retrieval accuracy. Retrieval uses 6 correlated
 trials per cell, so read it as a direction, not a precise rate.*
 
+Open [`results/explorer.html`](results/explorer.html) in a browser to choose a cache size and see what
+each policy keeps and when its predictions break down.
+
 The [write-up](WRITEUP.md) covers the methodology and controls. It also explains why
 sinks form, and gives recommendations for multi-turn agents and long-document
 summarizers.
@@ -67,6 +70,7 @@ scripts/
   rope_ablation.py          Position-mode ablation with verified needle retention
   benchmark.py              Decode latency and KV memory
   report.py                 Builds results/REPORT.md and the plots from saved JSON
+  explorer.py               Builds results/explorer.html, an interactive view of the saved results
 tests/            Logits match HF exactly, plus checks on cache bounds, RoPE identities and policy indices
 results/, plots/  Every measured output, including per-trial answers and per-head retention
 ```
